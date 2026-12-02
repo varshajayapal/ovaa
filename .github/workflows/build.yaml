@@ -18,7 +18,7 @@ permissions:
 env:
   RISK_THRESHOLD: CRITICAL
   APPKNOX_ACCESS_TOKEN: ${{ secrets.APPKNOX_ACCESS_TOKEN }}
-  APPKNOX_API_HOST: https://autofix.staging.appknox.io/
+  APPKNOX_API_HOST: https://sherlockprivacy.qa.do.appknox.io/
 jobs:
   build:
     runs-on: ubuntu-latest
