@@ -12,8 +12,8 @@ permissions:
   pull-requests: write
 
 env:
-  APPKNOX_ACCESS_TOKEN: 12113443ec9b5c141adc459f9afec11830d709d4
-  APPKNOX_API_HOST: https://autofix.staging.appknox.io/
+  APPKNOX_ACCESS_TOKEN: e1fb4c8b53cb5c9f4bf77d52e11acb9ab53d45fd
+  APPKNOX_API_HOST: https://sherlockprivacy.qa.do.appknox.io/
 
 jobs:
   autofix:
