@@ -1,8 +1,10 @@
 package oversecured.ovaa.activities;
 
 import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
 import android.widget.TextView;
@@ -12,6 +14,8 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.IntentCompat;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 import oversecured.ovaa.R;
@@ -32,12 +36,15 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        getWindow().getDecorView().getRootView().setFilterTouchesWhenObscured(true);
 
         loginUtils = LoginUtils.getInstance(this);
         if (loginUtils.isLoggedIn()) {
             onLoginFinished();
             return;
         }
+
+        warnIfThirdPartyImeActive();
 
         findViewById(R.id.loginButton).setOnClickListener(view -> {
             String email = ((TextView) findViewById(R.id.emailView)).getText().toString();
@@ -53,6 +60,22 @@ public class LoginActivity extends AppCompatActivity {
             }
             processLogin(email, password);
         });
+    }
+
+    private void warnIfThirdPartyImeActive() {
+        String currentIme = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
+        if (currentIme == null) {
+            return;
+        }
+        List<String> systemPackages = Arrays.asList("com.android.inputmethod.latin", "com.google.android.inputmethod.latin");
+        String activePackage = currentIme.split("/", 2)[0];
+        if (!systemPackages.contains(activePackage)) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Security Warning")
+                    .setMessage("A third-party keyboard is active. Sensitive data may be at risk.")
+                    .setPositiveButton("Continue", (d, w) -> d.dismiss())
+                    .show();
+        }
     }
 
     private void processLogin(String email, String password) {
